@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Security;
+
+use App\Entity\Post;
+use Symfony\Component\Security\Core\Authorization\Voter\Vote;
+use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+
+type TPostAttribute = 'POST_VIEW'|'POST_EDIT';
+
+final class PostVoter extends Voter<TPostAttribute, Post>
+{
+    #[\Override]
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return in_array($attribute, ['POST_VIEW', 'POST_EDIT'], true) && $subject instanceof Post;
+    }
+
+    #[\Override]
+    protected function voteOnAttribute(
+        TPostAttribute $attribute,
+        Post $subject,
+        TokenInterface $token,
+        ?Vote $vote = null,
+    ): bool {
+        return match ($attribute) {
+            'POST_VIEW' => true,
+            'POST_EDIT' => in_array(
+                'ROLE_ADMIN',
+                $token->getRoleNames(),
+                true,
+            ),
+        };
+    }
+}

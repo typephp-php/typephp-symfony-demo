@@ -1,0 +1,4 @@
+# adds the /logout route
+logout:
+    resource: security.route_loader.logout
+    type: service

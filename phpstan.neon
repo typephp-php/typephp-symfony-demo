@@ -1,0 +1,14 @@
+includes:
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-doctrine/rules.neon
+parameters:
+    level: max
+    paths: [src]
+    checkUninitializedProperties: true
+    checkMissingOverrideMethodAttribute: true
+    reportPossiblyNonexistentGeneralArrayOffset: true
+    reportPossiblyNonexistentConstantArrayOffset: true
+    ignoreErrors:
+        # a database column can't say "not empty", the forms check that
+        - '#database can contain string but property expects non-empty-string\.$#'

@@ -1,0 +1,24 @@
+{# @see ../../src/Controller/SecurityController.tphp #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+    <h1>Log in</h1>
+    <p class="muted">Use admin / admin to edit posts, or user / user to see what a normal user can do.</p>
+
+    {% if error %}
+        <p class="error">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+    {% endif %}
+
+    <form method="post">
+        <label for="username">Username</label>
+        <input id="username" name="_username" value="{{ last_username }}" autocomplete="username" autofocus>
+
+        <label for="password">Password</label>
+        <input id="password" name="_password" type="password" autocomplete="current-password">
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        <button>Log in</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Post;
+use App\Form\PostType;
+use App\Form\CommentType;
+use Webmozart\Assert\Assert;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+
+final class PostController extends AbstractController
+{
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+    ) {}
+
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/post/create', name: 'post_create', methods: ['GET', 'POST'])]
+    public function create(Request $request): Response
+    {
+        $form = $this->createForm(PostType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $post = $form->getData();
+            Assert::notNull($post);
+            $this->entityManager->persist($post);
+            $this->entityManager->flush();
+
+            return $this->redirectToRoute('blog_index');
+        }
+
+        return $this->render('blog/form.html.twig', ['form' => $form]);
+    }
+
+    #[IsGranted('POST_VIEW', 'post')]
+    #[Route('/post/{id<\d+>}', name: 'post_show', methods: ['GET', 'POST'])]
+    public function show(Post $post, Request $request): Response
+    {
+        $form = $this->createForm(CommentType::class, options: ['post' => $post]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $comment = $form->getData();
+            Assert::notNull($comment);
+            $this->entityManager->persist($comment);
+            $this->entityManager->flush();
+
+            return $this->redirectToRoute('post_show', ['id' => $post->id]);
+        }
+
+        return $this->render('blog/show.html.twig', [
+            'post' => $post,
+            'form' => $form,
+        ]);
+    }
+
+    #[IsGranted('POST_EDIT', 'post')]
+    #[Route('/post/{id}/edit', name: 'post_edit', methods: ['GET', 'POST'])]
+    public function edit(Post $post, Request $request): Response
+    {
+        $form = $this->createForm(PostType::class, $post);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->entityManager->flush();
+
+            return $this->redirectToRoute('blog_index');
+        }
+
+        return $this->render('blog/form.html.twig', ['form' => $form]);
+    }
+}

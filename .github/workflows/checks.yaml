@@ -1,0 +1,38 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+
+      - name: PHPStan
+        run: vendor/bin/tphp check --tool=phpstan
+      - name: Psalm
+        run: vendor/bin/tphp check --tool=psalm -- --shepherd
+      - name: Formatting
+        run: vendor/bin/tphp fmt --check src
+
+      - name: Symfony
+        run: |
+          php bin/console lint:container
+          php bin/console lint:twig templates
+          php bin/console lint:yaml config
+      - name: Database
+        run: |
+          php bin/console doctrine:migrations:migrate --no-interaction
+          php bin/console doctrine:schema:validate
+          php bin/console doctrine:fixtures:load --no-interaction

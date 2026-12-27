@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# GitHub doesn't know .tphp, so show it as PHP
+*.tphp linguist-language=PHP
+
+# written by Symfony
+config/reference.php linguist-generated
+config/schema.json linguist-generated

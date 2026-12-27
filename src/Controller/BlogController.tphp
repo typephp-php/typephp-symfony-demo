@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\PostRepository;
+use App\Service\PostExporter\PostExporter;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+
+final class BlogController extends AbstractController
+{
+    public function __construct(
+        private readonly PostRepository $postRepository,
+        private readonly PostExporter $postExporter,
+    ) {}
+
+    #[Route('/', name: 'blog_index', methods: ['GET'])]
+    public function index(): Response
+    {
+        $posts = $this->postRepository->findLatest(limit: 5);
+
+        return $this->render('blog/index.html.twig', [
+            'posts' => $posts,
+            'export_formats' => $this->postExporter->getFormats(),
+        ]);
+    }
+
+    #[Route('/export/{format}', name: 'post_export', methods: ['GET'])]
+    public function export(non-empty-string $format): Response
+    {
+        $posts = $this->postRepository->findAll();
+        $content = $this->postExporter->export($format, $posts);
+        if ($content === null) {
+            throw $this->createNotFoundException("There is no \"{$format}\" export.");
+        }
+
+        // plain text, so the browser shows it and never runs HTML from a post
+        return new Response($content, headers: ['Content-Type' => 'text/plain']);
+    }
+}

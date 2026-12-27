@@ -1,0 +1,16 @@
+{# @see ../../src/Controller/PostController.tphp #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ form.vars.data ? 'Edit post' : 'New post' }}{% endblock %}
+
+{% block body %}
+    <h1>{{ block('title') }}</h1>
+
+    {# turns off the checks in the browser, so you can see the errors from Symfony #}
+    {{ form_start(form, {attr: {novalidate: true}}) }}
+        {{ form_widget(form) }}
+        <button>Save</button>
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('blog_index') }}">Back to the list</a></p>
+{% endblock %}

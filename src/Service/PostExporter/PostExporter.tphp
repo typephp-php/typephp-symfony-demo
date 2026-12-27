@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Service\PostExporter;
+
+use App\Entity\Post;
+use App\Contract\PostExporterInterface;
+use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
+
+final class PostExporter
+{
+    public function __construct(
+        #[AutowireIterator(PostExporterInterface::class)]
+        private iterable<PostExporterInterface> $exporters,
+    ) {}
+
+    public function getFormats(): list<non-empty-string>
+    {
+        $formats = [];
+        foreach ($this->exporters as $exporter) {
+            $formats[] = $exporter->getFormat();
+        }
+
+        return $formats;
+    }
+
+    /**
+     * Returns null when no exporter has this format.
+     */
+    public function export(non-empty-string $format, list<Post> $posts): ?non-empty-string
+    {
+        foreach ($this->exporters as $exporter) {
+            if ($exporter->getFormat() === $format) {
+                return $exporter->export($posts);
+            }
+        }
+
+        return null;
+    }
+}

@@ -1,0 +1,24 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    providers:
+        users_in_memory:
+            memory:
+                users:
+                    # only for the demo: the password is the same as the username
+                    admin: { password: '$2y$12$rL5NaQAqX3L3bXO.Z/YIuOfYnPiXmLBhzWBFjaTqs8mOvzmtOS66C', roles: [ROLE_ADMIN] }
+                    user: { password: '$2y$12$jkynwtukLerMuUzRhdBSzuULCIPgiX7EqgZRfOh/v8m9D2J2pHC7a', roles: [ROLE_USER] }
+
+    firewalls:
+        main:
+            lazy: true
+            provider: users_in_memory
+            form_login:
+                login_path: login
+                check_path: login
+                default_target_path: blog_index
+                enable_csrf: true
+            logout:
+                path: /logout
+                target: blog_index

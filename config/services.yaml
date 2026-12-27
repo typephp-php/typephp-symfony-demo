@@ -1,0 +1,8 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # only for .php classes, the .tphp ones are registered by typephp/lang-symfony-bundle
+    App\:
+        resource: '../src/'

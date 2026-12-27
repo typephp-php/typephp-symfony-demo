@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Service\PostExporter\Format;
+
+use App\Entity\Post;
+use App\Contract\PostExporterInterface;
+
+final class MarkdownExporter implements PostExporterInterface
+{
+    #[\Override]
+    public function getFormat(): non-empty-string
+    {
+        return 'md';
+    }
+
+    #[\Override]
+    public function export(list<Post> $posts): non-empty-string
+    {
+        $markdown = "# Posts\n";
+        foreach ($posts as $post) {
+            $markdown .= "\n## {$post->title}\n\n{$post->content}\n";
+        }
+
+        return $markdown;
+    }
+}

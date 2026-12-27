@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Service\PostExporter\Format;
+
+use App\Entity\Post;
+use App\Contract\PostExporterInterface;
+
+final class JsonExporter implements PostExporterInterface
+{
+    #[\Override]
+    public function getFormat(): non-empty-string
+    {
+        return 'json';
+    }
+
+    #[\Override]
+    public function export(list<Post> $posts): non-empty-string
+    {
+        $rows = array_map(static fn(Post $post): array{title: non-empty-string, content: non-empty-string} => [
+            'title' => $post->title,
+            'content' => $post->content,
+        ], $posts);
+
+        return json_encode($rows, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    }
+}

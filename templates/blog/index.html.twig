@@ -1,0 +1,29 @@
+{# @see ../../src/Controller/BlogController.tphp #}
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Latest posts</h1>
+
+    <div class="toolbar">
+        {% if is_granted('ROLE_ADMIN') %}
+            <a class="button" href="{{ path('post_create') }}">New post</a>
+        {% endif %}
+        <span class="muted">Export:</span>
+        {% for format in export_formats %}
+            <a href="{{ path('post_export', {format: format}) }}" download="posts.{{ format }}">{{ format }}</a>
+        {% endfor %}
+    </div>
+
+    {% for post in posts %}
+        <article class="card">
+            <h2><a href="{{ path('post_show', {id: post.id}) }}">{{ post.title }}</a></h2>
+            <p>{{ post.content|u.truncate(200, '…', false) }}</p>
+            <p class="muted">
+                {{ post.comments|length }} {{ post.comments|length === 1 ? 'comment' : 'comments' }}
+                {%- if is_granted('POST_EDIT', post) %}, <a href="{{ path('post_edit', {id: post.id}) }}">edit</a>{% endif %}
+            </p>
+        </article>
+    {% else %}
+        <p>There are no posts yet.</p>
+    {% endfor %}
+{% endblock %}

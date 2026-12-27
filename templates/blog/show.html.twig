@@ -1,0 +1,27 @@
+{# @see ../../src/Controller/PostController.tphp #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ post.title }}</h1>
+    <p class="content">{{ post.content }}</p>
+    {% if is_granted('POST_EDIT', post) %}
+        <p><a href="{{ path('post_edit', {id: post.id}) }}">Edit</a></p>
+    {% endif %}
+
+    <h2>Comments</h2>
+    {% for comment in post.comments %}
+        <p class="card">{{ comment.text }}</p>
+    {% else %}
+        <p class="muted">There are no comments yet.</p>
+    {% endfor %}
+
+    {# turns off the checks in the browser, so you can see the errors from Symfony #}
+    {{ form_start(form, {attr: {novalidate: true}}) }}
+        {{ form_widget(form) }}
+        <button>Add comment</button>
+    {{ form_end(form) }}
+
+    <p><a href="{{ path('blog_index') }}">Back to the list</a></p>
+{% endblock %}
