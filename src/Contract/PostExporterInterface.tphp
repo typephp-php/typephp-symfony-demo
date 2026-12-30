@@ -8,7 +8,9 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 #[AutoconfigureTag]
 interface PostExporterInterface
 {
-    /** The name in the URL, for example /export/json */
+    /**
+     * The name in the URL, for example /export/json 
+     */
     public function getFormat(): non-empty-string;
 
     public function export(list<Post> $posts): non-empty-string;

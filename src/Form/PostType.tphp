@@ -22,7 +22,7 @@ final class PostType extends AbstractType<Post>
     }
 
     #[\Override]
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+    public function buildForm(FormBuilderInterface<Post> $builder, array $options): void
     {
         // Without a setter, an empty field would write null to a property that can't be null, and throw an exception.
         // See https://symfony.com/doc/current/reference/forms/types/form.html#setter
