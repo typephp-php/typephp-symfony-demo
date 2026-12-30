@@ -9,9 +9,11 @@ A small blog that shows what a [Symfony](https://symfony.com) app looks like whe
 It uses only standard Symfony and Doctrine features.
 
 ```php
-final class PostRepository(ManagerRegistry $registry) extends ServiceEntityRepository<Post>($registry, Post::class)
+final class PostRepository(ManagerRegistry $registry)
+    extends ServiceEntityRepository<Post>($registry, Post::class)
 {
-    public function findLatest(positive-int $limit = 10): list<Post> => $this->findBy([], ['id' => 'DESC'], $limit);
+    public function findLatest(positive-int $limit = 10): list<Post> =>
+        $this->findBy([], ['id' => 'DESC'], $limit);
 }
 ```
 
