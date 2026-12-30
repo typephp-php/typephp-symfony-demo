@@ -9,7 +9,7 @@ A small blog that shows what a [Symfony](https://symfony.com) app looks like whe
 It uses only standard Symfony and Doctrine features.
 
 ```php
-final class PostRepository extends ServiceEntityRepository<Post>
+final class PostRepository(ManagerRegistry $registry) extends ServiceEntityRepository<Post>($registry, Post::class)
 {
     public function findLatest(positive-int $limit = 10): list<Post>
     {
@@ -39,7 +39,7 @@ Log in as `admin` / `admin` to create and edit posts, or as `user` / `user` to s
 | File | What it shows |
 |---|---|
 | [`src/Entity/Post.tphp`](src/Entity/Post.tphp) | Exact types on properties, and a generic `Collection<int, Comment>` |
-| [`src/Repository/PostRepository.tphp`](src/Repository/PostRepository.tphp) | A generic parent class, `positive-int` and `list<Post>` |
+| [`src/Repository/PostRepository.tphp`](src/Repository/PostRepository.tphp) | Clean primary constructor syntax forwarding to a generic parent class, `positive-int` and `list<Post>` |
 | [`src/Form/PostType.tphp`](src/Form/PostType.tphp) | A form that creates and edits a post, see [Forms](#forms) |
 | [`src/Form/CommentType.tphp`](src/Form/CommentType.tphp) | A form that only creates comments, which have `readonly` properties |
 | [`src/Security/PostVoter.tphp`](src/Security/PostVoter.tphp) | A type alias, and a voter with exact parameter types |

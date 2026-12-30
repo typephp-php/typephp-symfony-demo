@@ -6,13 +6,10 @@ use App\Entity\Post;
 use App\Contract\PostExporterInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
-final class PostExporter
-{
-    public function __construct(
-        #[AutowireIterator(PostExporterInterface::class)]
-        private iterable<PostExporterInterface> $exporters,
-    ) {}
-
+final class PostExporter(
+    #[AutowireIterator(PostExporterInterface::class)]
+    private iterable<PostExporterInterface> $exporters,
+) {
     public function getFormats(): list<non-empty-string>
     {
         $formats = [];
