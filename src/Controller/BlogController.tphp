@@ -11,7 +11,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 final class BlogController(
     private readonly PostRepository $postRepository,
     private readonly PostExporter $postExporter,
-) extends AbstractController {
+) extends AbstractController
+{
     #[Route('/', name: 'blog_index', methods: ['GET'])]
     public function index(): Response
     {

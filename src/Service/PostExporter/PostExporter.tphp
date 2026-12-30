@@ -9,7 +9,8 @@ use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 final class PostExporter(
     #[AutowireIterator(PostExporterInterface::class)]
     private iterable<PostExporterInterface> $exporters,
-) {
+)
+{
     public function getFormats(): list<non-empty-string>
     {
         $formats = [];

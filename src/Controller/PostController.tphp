@@ -15,7 +15,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 final class PostController(
     private readonly EntityManagerInterface $entityManager,
-) extends AbstractController {
+) extends AbstractController
+{
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/post/create', name: 'post_create', methods: ['GET', 'POST'])]
     public function create(Request $request): Response

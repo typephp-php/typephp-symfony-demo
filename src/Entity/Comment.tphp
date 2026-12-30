@@ -5,15 +5,18 @@ namespace App\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
-final class Comment(
-    #[ORM\ManyToOne(inversedBy: 'comments')]
-    #[ORM\JoinColumn(nullable: false)]
-    public readonly Post $post,
-    #[ORM\Column]
-    public readonly non-empty-string $text,
-) {
+final class Comment
+{
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     public ?int $id = null;
+
+    public function __construct(
+        #[ORM\ManyToOne(inversedBy: 'comments')]
+        #[ORM\JoinColumn(nullable: false)]
+        public readonly Post $post,
+        #[ORM\Column]
+        public readonly non-empty-string $text,
+    ) {}
 }
