@@ -23,12 +23,13 @@
         "twig/extra-bundle": "^3.32"
     },
     "require-dev": {
-        "typephp/lang": "0.3.1",
+        "typephp/lang": "^0.5",
         "vimeo/psalm": "^7.49",
         "phpstan/phpstan": "^2",
         "phpstan/phpstan-symfony": "^2.1",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
-        "phpstan/phpstan-doctrine": "^2.1"
+        "phpstan/phpstan-doctrine": "^2.1",
+        "phpunit/phpunit": "^13.0"
     },
     "autoload": {
         "psr-4": {
@@ -37,6 +38,11 @@
         "files": [
             "tphp_autoload.php"
         ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
     },
     "config": {
         "allow-plugins": {
