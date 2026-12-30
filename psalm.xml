@@ -10,6 +10,7 @@
     <!-- Psalm 7 enables its Symfony and Doctrine plugins by itself -->
     <projectFiles>
         <directory name="src"/>
+        <directory name="tests"/>
         <ignoreFiles>
             <directory name="vendor"/>
         </ignoreFiles>
