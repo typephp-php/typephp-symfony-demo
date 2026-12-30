@@ -1,0 +1,31 @@
+<?php
+
+namespace Tests\Unit\Entity;
+
+use App\Entity\Post;
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(Post::class)]
+final class PostTest extends TestCase
+{
+    public function testConstructorSetsPropertiesAndStartsWithoutComments(): void
+    {
+        $post = new Post('Hello TypePHP', 'Typed PHP content');
+
+        self::assertNull($post->id);
+        self::assertSame('Hello TypePHP', $post->title);
+        self::assertSame('Typed PHP content', $post->content);
+        self::assertSame([], $post->getComments());
+    }
+
+    public function testTitleAndContentAreMutable(): void
+    {
+        $post = new Post('Draft', 'Initial body');
+        $post->title = 'Published';
+        $post->content = 'Updated body';
+
+        self::assertSame('Published', $post->title);
+        self::assertSame('Updated body', $post->content);
+    }
+}

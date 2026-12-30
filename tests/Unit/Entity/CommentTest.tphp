@@ -1,0 +1,24 @@
+<?php
+
+namespace Tests\Unit\Entity;
+
+use App\Entity\Post;
+use App\Entity\Comment;
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(Comment::class)]
+#[UsesClass(Post::class)]
+final class CommentTest extends TestCase
+{
+    public function testConstructorSetsProperties(): void
+    {
+        $post = new Post('Hello', 'World');
+        $comment = new Comment($post, 'Nice post!');
+
+        self::assertNull($comment->id);
+        self::assertSame($post, $comment->post);
+        self::assertSame('Nice post!', $comment->text);
+    }
+}

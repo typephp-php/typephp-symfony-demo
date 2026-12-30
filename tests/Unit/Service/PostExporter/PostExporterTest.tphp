@@ -1,0 +1,50 @@
+<?php
+
+namespace Tests\Unit\Service\PostExporter;
+
+use App\Entity\Post;
+use Tests\Fixtures\FakeExporter;
+use PHPUnit\Framework\TestCase;
+use App\Service\PostExporter\PostExporter;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(PostExporter::class)]
+#[UsesClass(Post::class)]
+final class PostExporterTest extends TestCase
+{
+    public function testGetFormatsReturnsRegisteredFormatsInOrder(): void
+    {
+        $exporter = new PostExporter([
+            new FakeExporter('json'),
+            new FakeExporter('md'),
+        ]);
+
+        self::assertSame(['json', 'md'], $exporter->getFormats());
+    }
+
+    public function testGetFormatsReturnsEmptyListWhenNoExportersRegistered(): void
+    {
+        $exporter = new PostExporter([]);
+
+        self::assertSame([], $exporter->getFormats());
+    }
+
+    public function testExportDelegatesToMatchingExporter(): void
+    {
+        $exporter = new PostExporter([
+            new FakeExporter('json'),
+            new FakeExporter('md'),
+        ]);
+        $posts = [new Post('First', 'Body'), new Post('Second', 'More')];
+
+        self::assertSame('md:2', $exporter->export('md', $posts));
+    }
+
+    public function testExportReturnsNullWhenNoExporterMatches(): void
+    {
+        $exporter = new PostExporter([new FakeExporter('json')]);
+
+        self::assertNull($exporter->export('csv', [new Post('First', 'Body')]));
+    }
+}

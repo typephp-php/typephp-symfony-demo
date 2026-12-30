@@ -1,0 +1,47 @@
+<?php
+
+namespace Tests\Unit\Security;
+
+use App\Entity\Post;
+use App\Security\PostVoter;
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\Security\Core\Authorization\Voter\VoterInterface;
+use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+
+#[CoversClass(PostVoter::class)]
+#[UsesClass(Post::class)]
+final class PostVoterTest extends TestCase
+{
+    #[DataProvider('voteProvider')]
+    public function testVote(
+        string $attribute,
+        mixed $subject,
+        list<string> $roles,
+        int $expected,
+    ): void {
+        $voter = new PostVoter();
+        $token = $this->createStub(TokenInterface::class);
+        $token->method('getRoleNames')->willReturn($roles);
+
+        self::assertSame($expected, $voter->vote($token, $subject, [$attribute]));
+    }
+
+    public static function voteProvider(): iterable<string, array{0: string, 1: mixed, 2: list<string>, 3: int}>
+    {
+        $post = new Post('Title', 'Content');
+
+        yield 'view allowed without roles' => ['POST_VIEW', $post, [], VoterInterface::ACCESS_GRANTED];
+        yield 'view allowed for user' => ['POST_VIEW', $post, ['ROLE_USER'], VoterInterface::ACCESS_GRANTED];
+        yield 'view allowed for admin' => ['POST_VIEW', $post, ['ROLE_ADMIN'], VoterInterface::ACCESS_GRANTED];
+        yield 'edit denied without roles' => ['POST_EDIT', $post, [], VoterInterface::ACCESS_DENIED];
+        yield 'edit denied for user' => ['POST_EDIT', $post, ['ROLE_USER'], VoterInterface::ACCESS_DENIED];
+        yield 'edit allowed for admin' => ['POST_EDIT', $post, ['ROLE_ADMIN'], VoterInterface::ACCESS_GRANTED];
+        yield 'abstains on unsupported attribute' => ['POST_DELETE', $post, ['ROLE_ADMIN'], VoterInterface::ACCESS_ABSTAIN];
+        yield 'abstains on object subject' => ['POST_VIEW', new \stdClass(), ['ROLE_ADMIN'], VoterInterface::ACCESS_ABSTAIN];
+        yield 'abstains on string subject' => ['POST_VIEW', 'not-a-post', ['ROLE_ADMIN'], VoterInterface::ACCESS_ABSTAIN];
+        yield 'abstains on null subject' => ['POST_EDIT', null, ['ROLE_ADMIN'], VoterInterface::ACCESS_ABSTAIN];
+    }
+}

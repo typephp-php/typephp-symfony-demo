@@ -1,0 +1,40 @@
+<?php
+
+namespace Tests\Unit\Service\PostExporter;
+
+use App\Entity\Post;
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+use App\Service\PostExporter\Format\JsonExporter;
+
+#[CoversClass(JsonExporter::class)]
+#[UsesClass(Post::class)]
+final class JsonExporterTest extends TestCase
+{
+    public function testGetFormatReturnsJson(): void
+    {
+        self::assertSame('json', new JsonExporter()->getFormat());
+    }
+
+    public function testExportEmptyList(): void
+    {
+        self::assertSame('[]', new JsonExporter()->export([]));
+    }
+
+    public function testExportFormatsPostsWithUnescapedUnicode(): void
+    {
+        $exporter = new JsonExporter();
+        $posts = [
+            new Post('Café', 'Crème brûlée'),
+            new Post('TypePHP', 'Generics without docblocks'),
+        ];
+
+        $expected = json_encode([
+            ['title' => 'Café', 'content' => 'Crème brûlée'],
+            ['title' => 'TypePHP', 'content' => 'Generics without docblocks'],
+        ], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+        self::assertSame($expected, $exporter->export($posts));
+    }
+}

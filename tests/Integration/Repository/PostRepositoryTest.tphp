@@ -1,0 +1,103 @@
+<?php
+
+namespace Tests\Integration\Repository;
+
+use App\Entity\Post;
+use App\Entity\Comment;
+use Doctrine\ORM\Tools\SchemaTool;
+use App\Repository\PostRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+
+#[CoversClass(PostRepository::class)]
+#[UsesClass(Post::class)]
+#[UsesClass(Comment::class)]
+final class PostRepositoryTest extends KernelTestCase
+{
+    private ?EntityManagerInterface $entityManager = null;
+
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $varDir = dirname(__DIR__, 3) . '/var';
+        if (! is_dir($varDir)) {
+            mkdir($varDir, 0o777, true);
+        }
+
+        self::bootKernel();
+
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $entityManager);
+
+        $schemaTool = new SchemaTool($entityManager);
+        $schemaTool->dropDatabase();
+        $schemaTool->createSchema($entityManager->getMetadataFactory()->getAllMetadata());
+
+        $this->entityManager = $entityManager;
+    }
+
+    #[\Override]
+    protected function tearDown(): void
+    {
+        $this->entityManager?->close();
+        $this->entityManager = null;
+
+        parent::tearDown();
+    }
+
+    public function testFindLatestReturnsEmptyListWhenNoPostsExist(): void
+    {
+        $repository = $this->entityManager()->getRepository(Post::class);
+
+        self::assertSame([], $repository->findLatest());
+    }
+
+    public function testFindLatestReturnsPostsOrderedNewestFirstAndRespectsLimit(): void
+    {
+        $entityManager = $this->entityManager();
+        $entityManager->persist(new Post('First', 'Body 1'));
+        $entityManager->persist(new Post('Second', 'Body 2'));
+        $entityManager->persist(new Post('Third', 'Body 3'));
+        $entityManager->flush();
+        $entityManager->clear();
+
+        $repository = $entityManager->getRepository(Post::class);
+        $latest = $repository->findLatest(limit: 2);
+        $titles = array_map(static fn(Post $post): string => $post->title, $latest);
+
+        self::assertSame(['Third', 'Second'], $titles);
+    }
+
+    public function testHydratedPostReturnsPersistedComments(): void
+    {
+        $entityManager = $this->entityManager();
+        $post = new Post('With comments', 'Body');
+        $entityManager->persist($post);
+        $entityManager->persist(new Comment($post, 'First comment'));
+        $entityManager->persist(new Comment($post, 'Second comment'));
+        $entityManager->flush();
+
+        $postId = $post->id;
+        self::assertNotNull($postId);
+        $entityManager->clear();
+
+        $reloaded = $entityManager->getRepository(Post::class)->find($postId);
+        self::assertInstanceOf(Post::class, $reloaded);
+
+        $commentTexts = array_map(static fn(Comment $comment): string => $comment->text, $reloaded->getComments());
+        self::assertEqualsCanonicalizing(['First comment', 'Second comment'], $commentTexts);
+    }
+
+    private function entityManager(): EntityManagerInterface
+    {
+        if ($this->entityManager === null) {
+            self::fail('EntityManager was not initialized.');
+        }
+
+        return $this->entityManager;
+    }
+}

@@ -1,0 +1,37 @@
+<?php
+
+namespace Tests\Unit\Service\PostExporter;
+
+use App\Entity\Post;
+use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+use App\Service\PostExporter\Format\MarkdownExporter;
+
+#[CoversClass(MarkdownExporter::class)]
+#[UsesClass(Post::class)]
+final class MarkdownExporterTest extends TestCase
+{
+    public function testGetFormatReturnsMd(): void
+    {
+        self::assertSame('md', new MarkdownExporter()->getFormat());
+    }
+
+    public function testExportEmptyList(): void
+    {
+        self::assertSame("# Posts\n", new MarkdownExporter()->export([]));
+    }
+
+    public function testExportFormatsPostsAsMarkdown(): void
+    {
+        $exporter = new MarkdownExporter();
+        $posts = [
+            new Post('First', 'Hello world'),
+            new Post('Second', 'More content'),
+        ];
+
+        $expected = "# Posts\n\n## First\n\nHello world\n\n## Second\n\nMore content\n";
+
+        self::assertSame($expected, $exporter->export($posts));
+    }
+}
