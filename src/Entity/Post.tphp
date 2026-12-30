@@ -9,18 +9,22 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
 
 #[ORM\Entity(repositoryClass: PostRepository::class)]
-final class Post(
-    #[ORM\Column]
-    public non-empty-string $title,
-    #[ORM\Column(type: Types::TEXT)]
-    public non-empty-string $content,
-    #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'post')]
-    private Collection<int, Comment> $comments = new ArrayCollection(),
-) {
+final class Post
+{
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     public ?int $id = null;
+
+    public function __construct(
+        #[ORM\Column]
+        public non-empty-string $title,
+        #[ORM\Column(type: Types::TEXT)]
+        public non-empty-string $content,
+
+        #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: 'post')]
+        private Collection<int, Comment> $comments = new ArrayCollection(),
+    ) {}
 
     public function getComments(): list<Comment> => $this->comments->getValues();
 }

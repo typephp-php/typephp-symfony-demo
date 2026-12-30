@@ -12,11 +12,10 @@ type TPostAttribute = 'POST_VIEW'|'POST_EDIT';
 final class PostVoter extends Voter<TPostAttribute, Post>
 {
     #[\Override]
-    protected function supports(string $attribute, mixed $subject): bool => in_array(
-        $attribute,
-        ['POST_VIEW', 'POST_EDIT'],
-        true,
-    ) && $subject instanceof Post;
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return in_array($attribute, ['POST_VIEW', 'POST_EDIT'], true) && $subject instanceof Post;
+    }
 
     #[\Override]
     protected function voteOnAttribute(
