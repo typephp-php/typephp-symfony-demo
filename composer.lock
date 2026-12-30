@@ -10603,16 +10603,16 @@
         },
         {
             "name": "typephp/lang",
-            "version": "v0.5.1",
+            "version": "v0.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/typephp-php/lang.git",
-                "reference": "59e58ff11755a3309d44198ec7a83d4f4202aa99"
+                "reference": "3b3720bfdebcaabe8957c160198c6e7ed9d51fe1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/typephp-php/lang/zipball/59e58ff11755a3309d44198ec7a83d4f4202aa99",
-                "reference": "59e58ff11755a3309d44198ec7a83d4f4202aa99",
+                "url": "https://api.github.com/repos/typephp-php/lang/zipball/3b3720bfdebcaabe8957c160198c6e7ed9d51fe1",
+                "reference": "3b3720bfdebcaabe8957c160198c6e7ed9d51fe1",
                 "shasum": ""
             },
             "require": {
@@ -10649,7 +10649,7 @@
             "description": "Typed PHP (.tphp) transpiler with runtime-first reified generics and enforce typing powered by TypePHP",
             "support": {
                 "issues": "https://github.com/typephp-php/lang/issues",
-                "source": "https://github.com/typephp-php/lang/tree/v0.5.1"
+                "source": "https://github.com/typephp-php/lang/tree/v0.5.2"
             },
             "funding": [
                 {
@@ -10657,7 +10657,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T14:51:39+00:00"
+            "time": "2026-12-30T15:59:22+00:00"
         },
         {
             "name": "typephp/typephp",

@@ -1,0 +1,16 @@
+<?php
+
+namespace Tests\Fixtures;
+
+use Symfony\Component\Validator\Validation;
+use Symfony\Component\Form\Test\TypeTestCase;
+use Symfony\Component\Form\FormExtensionInterface;
+use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
+
+abstract class FormTypeTestCase extends TypeTestCase
+{
+    #[\Override]
+    protected function getExtensions(): list<FormExtensionInterface> => [
+        new ValidatorExtension(Validation::createValidator()),
+    ];
+}

@@ -1,0 +1,17 @@
+<?php
+
+namespace Tests\Fixtures;
+
+use App\Entity\Post;
+use App\Contract\PostExporterInterface;
+
+final class FakeExporter(
+    private readonly non-empty-string $format,
+) implements PostExporterInterface
+{
+    #[\Override]
+    public function getFormat(): non-empty-string => $this->format;
+
+    #[\Override]
+    public function export(list<Post> $posts): non-empty-string => "{$this->format}:" . count($posts);
+}
