@@ -3,11 +3,11 @@
 namespace Tests\Fixtures;
 
 use Symfony\Component\Validator\Validation;
-use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\Form\FormExtensionInterface;
+use Symfony\Component\Form\Test\FormIntegrationTestCase;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 
-abstract class FormTypeTestCase extends TypeTestCase
+abstract class FormTypeTestCase extends FormIntegrationTestCase
 {
     #[\Override]
     protected function getExtensions(): list<FormExtensionInterface> => [

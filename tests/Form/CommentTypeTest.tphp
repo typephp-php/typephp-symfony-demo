@@ -1,0 +1,53 @@
+<?php
+
+namespace Tests\Form;
+
+use App\Entity\Post;
+use App\Entity\Comment;
+use App\Form\CommentType;
+use Tests\Fixtures\FormTypeTestCase;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\Attributes\CoversClass;
+
+#[CoversClass(CommentType::class)]
+#[UsesClass(Comment::class)]
+#[UsesClass(Post::class)]
+final class CommentTypeTest extends FormTypeTestCase
+{    public function testSubmitValidCommentCreatesEntity(): void
+    {
+        $post = new Post('Hello', 'World');
+        $form = $this->factory->create(CommentType::class, options: ['post' => $post]);
+        $form->submit(['text' => 'Great post!']);
+
+        self::assertTrue($form->isSynchronized());
+        self::assertTrue($form->isValid());
+
+        $comment = $form->getData();
+        self::assertInstanceOf(Comment::class, $comment);
+        self::assertSame($post, $comment->post);
+        self::assertSame('Great post!', $comment->text);
+    }
+
+    public function testSubmitEmptyCommentReturnsNullAndFailsValidation(): void
+    {
+        $post = new Post('Hello', 'World');
+        $form = $this->factory->create(CommentType::class, options: ['post' => $post]);
+        $form->submit(['text' => '']);
+
+        self::assertTrue($form->isSynchronized());
+        self::assertFalse($form->isValid());
+        self::assertNull($form->getData());
+        self::assertGreaterThan(0, count($form->get('text')->getErrors()));
+    }
+
+    public function testSubmitCommentExceedingMaxLengthFailsValidation(): void
+    {
+        $post = new Post('Hello', 'World');
+        $form = $this->factory->create(CommentType::class, options: ['post' => $post]);
+        $form->submit(['text' => str_repeat('a', 256)]);
+
+        self::assertTrue($form->isSynchronized());
+        self::assertFalse($form->isValid());
+        self::assertGreaterThan(0, count($form->get('text')->getErrors()));
+    }
+}
