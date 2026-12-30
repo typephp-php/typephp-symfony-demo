@@ -24,8 +24,11 @@ final class CommentType extends AbstractType<Comment>
         $resolver->setDefault('empty_data', $this->createComment(...));
     }
 
+    /**
+     * $builder has no <Post> on purpose becuase PHPStan wants <Post|null> and Psalm wants <Post>, without it both use their own type
+     */
     #[\Override]
-    public function buildForm(FormBuilderInterface<Comment> $builder, array $options): void
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('text', TextType::class, [
             'label' => 'Your comment',

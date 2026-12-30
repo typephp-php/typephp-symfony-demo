@@ -12,7 +12,3 @@ parameters:
     ignoreErrors:
         # a database column can't say "not empty", the forms check that
         - '#database can contain string but property expects non-empty-string\.$#'
-        # phpstan-symfony stubs buildForm() as FormBuilderInterface<TData|null> while psalm/plugin-symfony uses FormBuilderInterface<T>
-        -
-            identifier: method.childParameterType
-            message: '#^Parameter \#1 \$builder \(Symfony\\Component\\Form\\FormBuilderInterface<([^>]+)>\) of method .+::buildForm\(\) should be compatible with parameter \$builder \(Symfony\\Component\\Form\\FormBuilderInterface<\1\|null>\) of method Symfony\\Component\\Form\\(AbstractType|FormTypeInterface)<\1>::buildForm\(\)$#'

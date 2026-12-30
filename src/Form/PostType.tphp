@@ -21,8 +21,11 @@ final class PostType extends AbstractType<Post>
         $resolver->setDefault('empty_data', $this->createPost(...));
     }
 
+    /**
+     * $builder has no <Post> on purpose becuase PHPStan wants <Post|null> and Psalm wants <Post>, without it both use their own type
+     */
     #[\Override]
-    public function buildForm(FormBuilderInterface<Post> $builder, array $options): void
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         // Without a setter, an empty field would write null to a property that can't be null, and throw an exception.
         // See https://symfony.com/doc/current/reference/forms/types/form.html#setter
