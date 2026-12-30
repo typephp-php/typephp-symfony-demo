@@ -8,10 +8,7 @@ use App\Contract\PostExporterInterface;
 final class MarkdownExporter implements PostExporterInterface
 {
     #[\Override]
-    public function getFormat(): non-empty-string
-    {
-        return 'md';
-    }
+    public function getFormat(): non-empty-string => 'md';
 
     #[\Override]
     public function export(list<Post> $posts): non-empty-string

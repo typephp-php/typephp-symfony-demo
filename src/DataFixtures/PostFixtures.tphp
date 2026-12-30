@@ -25,39 +25,36 @@ final class PostFixtures extends Fixture
         $manager->flush();
     }
 
-    private function getPosts(): list<array{title: non-empty-string, content: non-empty-string, comments: list<non-empty-string>}>
-    {
-        return [
-            [
-                'title' => 'Hello TypePHP',
-                'content' => 'This blog is a normal Symfony app, but its classes are written in .tphp.',
-                'comments' => ['Nice, it looks almost like PHP.', 'Where are the docblocks?'],
-            ],
-            [
-                'title' => 'Exact types on properties',
-                'content' => 'The title of a post is a non-empty-string, so an empty title is found before you run the code.',
-                'comments' => ['Does it work with Doctrine too?'],
-            ],
-            [
-                'title' => 'Generics without docblocks',
-                'content' => 'A repository extends ServiceEntityRepository<Post>, and findLatest() returns list<Post>.',
-                'comments' => ['Finally!', 'My editor understands it as well.', 'What about forms?'],
-            ],
-            [
-                'title' => 'Forms and entities',
-                'content' => 'The form creates the post through its constructor, so a Post is never half empty.',
-                'comments' => [],
-            ],
-            [
-                'title' => 'Who can edit a post?',
-                'content' => 'A voter decides. Its attributes are a type alias, so a typo in the match is an error.',
-                'comments' => ['Log in as user to see the difference.'],
-            ],
-            [
-                'title' => 'Exporting posts',
-                'content' => 'Each export format is one class. Symfony finds it by its interface.',
-                'comments' => ['A CSV export would be useful.'],
-            ],
-        ];
-    }
+    private function getPosts(): list<array{title: non-empty-string, content: non-empty-string, comments: list<non-empty-string>}> => [
+        [
+            'title' => 'Hello TypePHP',
+            'content' => 'This blog is a normal Symfony app, but its classes are written in .tphp.',
+            'comments' => ['Nice, it looks almost like PHP.', 'Where are the docblocks?'],
+        ],
+        [
+            'title' => 'Exact types on properties',
+            'content' => 'The title of a post is a non-empty-string, so an empty title is found before you run the code.',
+            'comments' => ['Does it work with Doctrine too?'],
+        ],
+        [
+            'title' => 'Generics without docblocks',
+            'content' => 'A repository extends ServiceEntityRepository<Post>, and findLatest() returns list<Post>.',
+            'comments' => ['Finally!', 'My editor understands it as well.', 'What about forms?'],
+        ],
+        [
+            'title' => 'Forms and entities',
+            'content' => 'The form creates the post through its constructor, so a Post is never half empty.',
+            'comments' => [],
+        ],
+        [
+            'title' => 'Who can edit a post?',
+            'content' => 'A voter decides. Its attributes are a type alias, so a typo in the match is an error.',
+            'comments' => ['Log in as user to see the difference.'],
+        ],
+        [
+            'title' => 'Exporting posts',
+            'content' => 'Each export format is one class. Symfony finds it by its interface.',
+            'comments' => ['A CSV export would be useful.'],
+        ],
+    ];
 }

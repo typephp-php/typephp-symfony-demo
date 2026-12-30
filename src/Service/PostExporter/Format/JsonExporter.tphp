@@ -8,10 +8,7 @@ use App\Contract\PostExporterInterface;
 final class JsonExporter implements PostExporterInterface
 {
     #[\Override]
-    public function getFormat(): non-empty-string
-    {
-        return 'json';
-    }
+    public function getFormat(): non-empty-string => 'json';
 
     #[\Override]
     public function export(list<Post> $posts): non-empty-string

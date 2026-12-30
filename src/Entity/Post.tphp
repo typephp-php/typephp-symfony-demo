@@ -22,8 +22,5 @@ final class Post(
     #[ORM\Column]
     public ?int $id = null;
 
-    public function getComments(): list<Comment>
-    {
-        return $this->comments->getValues();
-    }
+    public function getComments(): list<Comment> => $this->comments->getValues();
 }

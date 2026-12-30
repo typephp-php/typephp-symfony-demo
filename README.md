@@ -11,10 +11,7 @@ It uses only standard Symfony and Doctrine features.
 ```php
 final class PostRepository(ManagerRegistry $registry) extends ServiceEntityRepository<Post>($registry, Post::class)
 {
-    public function findLatest(positive-int $limit = 10): list<Post>
-    {
-        return $this->findBy([], ['id' => 'DESC'], $limit);
-    }
+    public function findLatest(positive-int $limit = 10): list<Post> => $this->findBy([], ['id' => 'DESC'], $limit);
 }
 ```
 
