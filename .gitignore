@@ -2,3 +2,4 @@
 /var/
 /dist/
 /.env.local
+/.phpunit.cache

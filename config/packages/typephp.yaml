@@ -1,0 +1,3 @@
+typephp:
+    paths:
+        - '%kernel.project_dir%/src'
