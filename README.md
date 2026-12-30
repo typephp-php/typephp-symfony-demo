@@ -80,6 +80,7 @@ You only need one of them. To run the `.tphp` PHPUnit test suite, run `vendor/bi
 ## Good to know
 
 - `src/Kernel.php` and `migrations/` are plain PHP, because Symfony and Doctrine only load those as `.php`.
+- [`phpunit.xml`](phpunit.xml) sets `suffix="Test.tphp"` on `<directory>tests</directory>` (and `suffix=".tphp"` on coverage `<source>`) so PHPUnit discovers `.tphp` test files directly.
 - [`typephp/lang-symfony-bundle`](https://github.com/typephp-php/typephp-lang-symfony-bundle) registers the `.tphp` classes as services. [`config/packages/typephp.yaml`](config/packages/typephp.yaml) limits DI scanning to `src/` so test classes and fixtures in `tests/` aren't registered as services, while [`typephp.php`](typephp.php) lists both `src/**` and `tests/**` so TypePHP recognizes `.tphp` test files for checks and formatting.
 - Symfony's form classes aren't generic by themselves. For the editor, `typephp.php` lists the stubs that make them generic.
 - For production, see [CLI, AOT Builds & Deployments](https://typephp.dev/lang/docs/toolchain/cli-and-builds).

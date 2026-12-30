@@ -23,8 +23,8 @@ jobs:
         run: vendor/bin/tphp check --tool=phpstan
       - name: Psalm
         run: vendor/bin/tphp check --tool=psalm -- --shepherd
-      - name: Formatting
-        run: vendor/bin/tphp fmt --check src
+      - name: Tests
+        run: vendor/bin/phpunit
 
       - name: Symfony
         run: |

@@ -13,7 +13,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[UsesClass(Comment::class)]
 #[UsesClass(Post::class)]
 final class CommentTypeTest extends FormTypeTestCase
-{    public function testSubmitValidCommentCreatesEntity(): void
+{
+    public function testSubmitValidCommentCreatesEntity(): void
     {
         $post = new Post('Hello', 'World');
         $form = $this->factory->create(CommentType::class, options: ['post' => $post]);

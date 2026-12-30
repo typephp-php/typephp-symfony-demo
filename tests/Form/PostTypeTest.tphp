@@ -11,7 +11,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(PostType::class)]
 #[UsesClass(Post::class)]
 final class PostTypeTest extends FormTypeTestCase
-{    public function testSubmitValidNewPostCreatesEntity(): void
+{
+    public function testSubmitValidNewPostCreatesEntity(): void
     {
         $form = $this->factory->create(PostType::class);
         $form->submit([
