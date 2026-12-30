@@ -33,6 +33,7 @@ final class BlogController(
             throw $this->createNotFoundException("There is no \"{$format}\" export.");
         }
 
+        // plain text, so the browser shows it and never runs HTML from a post
         return new Response($content, headers: ['Content-Type' => 'text/plain']);
     }
 }
