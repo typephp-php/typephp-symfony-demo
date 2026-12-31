@@ -31,6 +31,28 @@ symfony serve
 
 `doctrine:fixtures:load` adds sample posts. It deletes all existing data first.
 
+### Docker
+
+Or run it with Docker. Both containers run as non-root (`nginx` and `www-data`), using configs in [`docker/`](docker/):
+
+- **Nginx** (`nginxinc/nginx-unprivileged`) serves `public/` and reverse-proxies PHP requests over FastCGI.
+- **PHP-FPM** runs the app (JIT in dev, AOT `dist/` + OPcache JIT in prod).
+- **Supervisor** watches and manages the `php-fpm` master process.
+
+The dev stack migrates and seeds sample posts automatically on first start:
+
+```bash
+# Development (TypePHP JIT, http://localhost:8000)
+docker compose up --build
+
+# Run tests or static checks inside the dev container
+docker compose run --rm app php vendor/bin/phpunit
+docker compose run --rm app php vendor/bin/tphp check --tool=phpstan
+
+# Production (AOT dist/ + OPcache JIT, http://localhost:8080)
+APP_SECRET=your-secret docker compose --profile prod up --build
+```
+
 Log in as `admin` / `admin` to create and edit posts, or as `user` / `user` to see what a normal user can do.
 
 ## What to look at

@@ -1,0 +1,59 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    volumes:
+      - .:/app
+      - vendor:/app/vendor
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: "1"
+      DATABASE_URL: "sqlite:///%kernel.project_dir%/var/data.db"
+      LOAD_FIXTURES: "1"
+
+  nginx:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8000:8080"
+    volumes:
+      - ./public:/app/public:ro
+      - ./docker/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      PHP_FPM_HOST: app
+      NGINX_ENVSUBST_FILTER: PHP_FPM_HOST
+    depends_on:
+      - app
+
+  app-prod:
+    profiles: ["prod"]
+    build:
+      context: .
+      target: prod
+    volumes:
+      - prod_data:/app/var/data
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      TPHP_USE_DIST: "1"
+      APP_SECRET: "${APP_SECRET:-change-me-in-production}"
+      DB_FILE: var/data/data.db
+      DATABASE_URL: "sqlite:///%kernel.project_dir%/var/data/data.db"
+
+  nginx-prod:
+    profiles: ["prod"]
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./public:/app/public:ro
+      - ./docker/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      PHP_FPM_HOST: app-prod
+      NGINX_ENVSUBST_FILTER: PHP_FPM_HOST
+    depends_on:
+      - app-prod
+
+volumes:
+  vendor:
+  prod_data:
