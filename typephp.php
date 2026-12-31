@@ -6,7 +6,7 @@ return [
     /**
      * If you dont want to enforce runtime type checks on generics, type-arrays, callables.. Set this to false
      */
-    'enable' => true,
+    'enabled' => true,
 
     /**
      * Only for the editor: these tell it that Symfony's form classes are generic.

@@ -7,6 +7,12 @@ use App\Entity\Comment;
 use Doctrine\Persistence\ObjectManager;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 
+type TPostRow = array{
+    title: non-empty-string,
+    content: non-empty-string,
+    comments: list<non-empty-string>,
+};
+
 final class PostFixtures extends Fixture
 {
     #[\Override]
@@ -25,7 +31,7 @@ final class PostFixtures extends Fixture
         $manager->flush();
     }
 
-    private function getPosts(): list<array{title: non-empty-string, content: non-empty-string, comments: list<non-empty-string>}> => [
+    private function getPosts(): list<TPostRow> => [
         [
             'title' => 'Hello TypePHP',
             'content' => 'This blog is a normal Symfony app, but its classes are written in .tphp.',
