@@ -28,5 +28,8 @@
         <env name="APP_ENV" value="test" force="true"/>
         <env name="KERNEL_CLASS" value="App\Kernel" force="true"/>
         <env name="DATABASE_URL" value="sqlite:///%kernel.project_dir%/var/test.db" force="true"/>
+        <!-- the Symfony CLI also puts the values from .env in $_SERVER -->
+        <server name="APP_ENV" value="test" force="true"/>
+        <server name="DATABASE_URL" value="sqlite:///%kernel.project_dir%/var/test.db" force="true"/>
     </php>
 </phpunit>
