@@ -46,12 +46,14 @@ The dev stack migrates and seeds sample posts automatically on first start:
 docker compose up --build
 
 # Run tests or static checks inside the dev container
-docker compose run --rm app php vendor/bin/phpunit
+docker compose run --rm -e APP_ENV=test app php -d memory_limit=-1 vendor/bin/phpunit
 docker compose run --rm app php vendor/bin/tphp check --tool=phpstan
 
 # Production (AOT dist/ + OPcache JIT, http://localhost:8080)
-APP_SECRET=your-secret docker compose --profile prod up --build
+APP_SECRET=your-secret docker compose --profile prod up --build app-prod nginx-prod
 ```
+
+The production database starts empty: migrations run, but no sample posts are loaded.
 
 Log in as `admin` / `admin` to create and edit posts, or as `user` / `user` to see what a normal user can do.
 
