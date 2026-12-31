@@ -29,12 +29,20 @@ CMD ["supervisord", "-c", "/etc/supervisord.conf"]
 FROM base AS dev
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
-RUN apk add --no-cache git unzip
+RUN apk add --no-cache git unzip shadow
+
+# Match the host user, so the container can write to the bind-mounted project.
+ARG UID=1000
+ARG GID=1000
+RUN groupmod -o -g "$GID" www-data \
+    && usermod -o -u "$UID" www-data \
+    && chown -R www-data:www-data /app
 
 COPY docker/php.dev.ini $PHP_INI_DIR/conf.d/99-app.ini
 
 ENV APP_ENV=dev \
     APP_DEBUG=1 \
+    TPHP_USE_DIST=0 \
     COMPOSER_HOME=/tmp/composer
 
 COPY --chown=www-data:www-data . .
